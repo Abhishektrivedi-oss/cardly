@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Design and download a polished student ID card with IDForge.">
+  <title>IDForge — Your Identity. Your Design.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar page-shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="IDForge home">
+        <span class="brand-mark"><i data-lucide="contact-round"></i></span>
+        <span>ID<span class="brand-accent">Forge</span></span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#create">Create ID Card</a>
+        <a href="#templates">Templates</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a class="button button-primary nav-cta" href="#create">Create Your ID <i data-lucide="arrow-up-right"></i></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE STUDENT ID, REIMAGINED</div>
+        <h1>Your identity.<br><span>Your design.</span></h1>
+        <p class="hero-lead">Create a student ID card that feels as distinctive as you are. Beautifully simple, ready in minutes.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-large" href="#create">Create your ID <i data-lucide="arrow-right"></i></a>
+          <a class="button button-quiet button-large" href="#templates"><i data-lucide="layout-grid"></i> Explore templates</a>
+        </div>
+        <div class="hero-trust"><div class="avatar-stack"><span>A</span><span>M</span><span>S</span><span>+</span></div><p><strong>Made for campus life</strong><br>Private by design · No account needed</p></div>
+      </div>
+      <div class="hero-art" aria-label="Preview of student ID card designs">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="float-label label-top"><i data-lucide="sparkles"></i> Made yours</div>
+        <article class="hero-card hero-card-back">
+          <div class="mini-topline"><span class="mini-emblem">N</span><span>NORTHFIELD<br><small>COLLEGE</small></span></div>
+          <div class="mini-back-lines"><span></span><span></span><span></span></div>
+          <div class="mini-footer">IF FOUND, PLEASE RETURN TO THE REGISTRAR</div>
+        </article>
+        <article class="hero-card hero-card-front">
+          <div class="mini-card-head"><span class="mini-emblem">N</span><span>NORTHFIELD COLLEGE<small>STUDENT IDENTITY</small></span><i data-lucide="scan-line"></i></div>
+          <div class="mini-card-body"><div class="mini-photo">AM</div><div><h3>Alex Morgan</h3><p>DESIGN & TECHNOLOGY</p><div class="mini-id">STUDENT NO. <strong>NF-2025-084</strong></div></div></div>
+          <div class="mini-card-bottom"><span>VALID THRU <strong>JUN 2026</strong></span><span class="mini-chip">✦ &nbsp; CAMPUS READY</span></div>
+        </article>
+        <div class="float-label label-bottom"><i data-lucide="download"></i> Print-ready in a click</div>
+      </div>
+    </section>
+
+    <section class="proof-strip">
+      <div class="page-shell proof-inner"><span>MADE FOR THE WHOLE CAMPUS</span><div><i data-lucide="graduation-cap"></i> Schools</div><div><i data-lucide="landmark"></i> Universities</div><div><i data-lucide="briefcase-business"></i> Administrators</div><div><i data-lucide="badge-check"></i> Student creators</div></div>
+    </section>
+
+    <section class="workspace-section section-pad" id="create">
+      <div class="page-shell">
+        <div class="section-heading workspace-heading">
+          <div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h2>Make it yours.</h2><p>Every detail, right where you need it. Your changes appear on the card instantly.</p></div>
+          <div class="privacy-note"><i data-lucide="shield-check"></i><span><strong>Private by design</strong><br>Your details stay in this browser.</span></div>
+        </div>
+        <div class="editor-layout">
+          <div class="editor-panel">
+            <div class="panel-topline"><div><span class="step-badge">01</span><span class="panel-title">Card details</span></div><span class="required-hint">* Required</span></div>
+            <div class="form-tabs" role="tablist" aria-label="Card editor sections">
+              <button type="button" class="form-tab active" data-tab="details" role="tab" aria-selected="true"><i data-lucide="user-round"></i> Student</button>
+              <button type="button" class="form-tab" data-tab="design" role="tab" aria-selected="false"><i data-lucide="palette"></i> Design</button>
+              <button type="button" class="form-tab" data-tab="back" role="tab" aria-selected="false"><i data-lucide="panel-bottom"></i> Back</button>
+            </div>
+            <form id="student-form" novalidate>
+              <div class="tab-panel active" data-panel="details">
+                <div class="form-section">
+                  <div class="form-section-title"><span class="form-section-icon"><i data-lucide="user-round"></i></span><div><h3>Personal information</h3><p>The essentials, elegantly displayed.</p></div></div>
+                  <div class="field-grid">
+                    <label class="field full"><span>Student full name <b>*</b></span><input id="studentName" name="studentName" placeholder="e.g. Alex Morgan" required maxlength="60" autocomplete="name"><small class="field-error"></small></label>
+                    <label class="field"><span>Father's name</span><input id="fatherName" name="fatherName" placeholder="e.g. James Morgan" maxlength="60"></label>
+                    <label class="field"><span>Mother's name</span><input id="motherName" name="motherName" placeholder="Optional" maxlength="60"></label>
+                    <label class="field"><span>Date of birth</span><input id="dob" name="dob" type="date"></label>
+                    <label class="field"><span>Gender</span><select id="gender" name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+                    <label class="field"><span>Blood group</span><select id="bloodGroup" name="bloodGroup"><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+                    <div class="field full"><span>Student photograph</span><div class="upload-box" data-upload="photo"><input id="studentPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-preview" id="photoPreview"><i data-lucide="user-round"></i></div><div class="upload-copy"><strong>Drop a photo here, or <button type="button" class="text-button browse-upload">browse</button></strong><small>JPG, PNG or WebP · Up to 5 MB</small></div><div class="upload-actions hidden"><button type="button" class="text-button browse-upload">Replace</button><button type="button" class="remove-upload" aria-label="Remove photo"><i data-lucide="x"></i></button></div></div><small class="upload-error field-error"></small></div>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <div class="form-section-title"><span class="form-section-icon violet"><i data-lucide="graduation-cap"></i></span><div><h3>Academic information</h3><p>Where their story is taking shape.</p></div></div>
+                  <div class="field-grid">
+                    <label class="field full"><span>School or institution <b>*</b></span><input id="institution" name="institution" placeholder="e.g. Northfield College" required maxlength="70"><small class="field-error"></small></label>
+                    <div class="field full"><span>Institution logo</span><div class="upload-box logo-upload" data-upload="logo"><input id="institutionLogo" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-preview" id="logoPreview"><i data-lucide="image"></i></div><div class="upload-copy"><strong>Drop a logo here, or <button type="button" class="text-button browse-upload">browse</button></strong><small>Transparent PNG looks great · Up to 5 MB</small></div><div class="upload-actions hidden"><button type="button" class="text-button browse-upload">Replace</button><button type="button" class="remove-upload" aria-label="Remove logo"><i data-lucide="x"></i></button></div></div><small class="upload-error field-error"></small></div>
+                    <label class="field"><span>Student ID <b>*</b></span><input id="studentId" name="studentId" placeholder="e.g. NF-2025-084" required maxlength="30"><small class="field-error"></small></label>
+                    <label class="field"><span>Roll number</span><input id="rollNumber" name="rollNumber" placeholder="e.g. 24" maxlength="20"></label>
+                    <label class="field"><span>Course / department</span><input id="course" name="course" placeholder="e.g. Design & Technology" maxlength="55"></label>
+                    <label class="field"><span>Class / year</span><input id="classYear" name="classYear" placeholder="e.g. Year 2" maxlength="25"></label>
+                    <label class="field"><span>Academic session</span><input id="session" name="session" placeholder="e.g. 2025 – 2026" maxlength="25"></label>
+                    <label class="field"><span>Admission number</span><input id="admissionNumber" name="admissionNumber" placeholder="e.g. ADM-2048" maxlength="30"></label>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <div class="form-section-title"><span class="form-section-icon mint"><i data-lucide="phone"></i></span><div><h3>Contact & validity</h3><p>Helpful details, kept thoughtfully discreet.</p></div></div>
+                  <div class="field-grid">
+                    <label class="field"><span>Mobile number</span><input id="mobile" name="mobile" type="tel" placeholder="e.g. +1 555 123 4567" maxlength="24"><small class="field-error"></small></label>
+                    <label class="field"><span>Email address</span><input id="email" name="email" type="email" placeholder="student@school.edu" maxlength="100"><small class="field-error"></small></label>
+                    <label class="field full"><span>Address</span><textarea id="address" name="address" rows="2" placeholder="Street, city, postal code" maxlength="150"></textarea></label>
+                    <label class="field"><span>Emergency contact</span><input id="emergency" name="emergency" type="tel" placeholder="e.g. +1 555 987 6543" maxlength="24"></label>
+                    <label class="field"><span>Valid from</span><input id="validFrom" name="validFrom" type="date"></label>
+                    <label class="field"><span>Valid until</span><input id="validUntil" name="validUntil" type="date"><small class="field-error"></small></label>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <div class="form-section-title"><span class="form-section-icon amber"><i data-lucide="badge-check"></i></span><div><h3>Signatures & verification</h3><p>Optional finishing touches for your card.</p></div></div>
+                  <div class="field-grid">
+                    <div class="field full">
+                      <label class="toggle-row"><span><strong>Verification QR code</strong><small>Contains student ID, institution and a reference only.</small></span><input id="qrEnabled" type="checkbox" checked class="switch-input"><span class="switch"></span></label>
+                    </div>
+                    <div class="field">
+                      <span>Principal signature <small class="optional">(optional image)</small></span>
+                      <label class="mini-upload"><input id="principalSignature" type="file" accept="image/jpeg,image/png,image/webp"><i data-lucide="upload"></i> <span>Choose image</span></label>
+                    </div>
+                    <div class="field">
+                      <span>Institution seal <small class="optional">(optional image)</small></span>
+                      <label class="mini-upload"><input id="institutionSeal" type="file" accept="image/jpeg,image/png,image/webp"><i data-lucide="upload"></i> <span>Choose image</span></label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-panel" data-panel="design" id="templates">
+                <div class="form-section">
+                  <div class="form-section-title"><span class="form-section-icon violet"><i data-lucide="layout-template"></i></span><div><h3>Choose a template</h3><p>A starting point for your design.</p></div></div>
+                  <div class="template-picker" id="templatePicker">
+                    <button class="template-option selected" type="button" data-template="blue"><span class="template-swatch swatch-blue"><i data-lucide="contact-round"></i></span><span>Modern Blue</span></button>
+                    <button class="template-option" type="button" data-template="purple"><span class="template-swatch swatch-purple"><i data-lucide="contact-round"></i></span><span>Elegant Purple</span></button>
+                    <button class="template-option" type="button" data-template="white"><span class="template-swatch swatch-white"><i data-lucide="contact-round"></i></span><span>Minimal White</span></button>
+                    <button class="template-option" type="button" data-template="dark"><span class="template-swatch swatch-dark"><i data-lucide="contact-round"></i></span><span>Dark Premium</span></button>
+                    <button class="template-option" type="button" data-template="green"><span class="template-swatch swatch-green"><i data-lucide="contact-round"></i></span><span>Green Academic</span></button>
+                    <button class="template-option" type="button" data-template="gradient"><span class="template-swatch swatch-gradient"><i data-lucide="contact-round"></i></span><span>Corporate Gradient</span></button>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <div class="form-section-title"><span class="form-section-icon"><i data-lucide="sliders-horizontal"></i></span><div><h3>Fine-tune your look</h3><p>Small details, a very personal result.</p></div></div>
+                  <div class="field-grid">
+                    <label class="field"><span>Primary color</span><div class="color-field"><input id="primaryColor" type="color" value="#4f46e5"><span>#4F46E5</span></div></label>
+                    <label class="field"><span>Secondary color</span><div class="color-field"><input id="secondaryColor" type="color" value="#7c3aed"><span>#7C3AED</span></div></label>
+                    <label class="field"><span>Background color</span><div class="color-field"><input id="backgroundColor" type="color" value="#ffffff"><span>#FFFFFF</span></div></label>
+                    <label class="field"><span>Font style</span><select id="fontStyle"><option value="Manrope">Manrope</option><option value="DM Sans">DM Sans</option><option value="Georgia">Georgia</option></select></label>
+                    <label class="field"><span>Card orientation</span><select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+                    <label class="field"><span>Corner radius</span><input id="cornerRadius" type="range" min="8" max="32" value="20"></label>
+                    <label class="field"><span>Logo size</span><input id="logoSize" type="range" min="24" max="58" value="38"></label>
+                    <label class="field"><span>Photo shape</span><select id="photoShape"><option value="circle">Circle</option><option value="rounded">Rounded</option><option value="square">Square</option></select></label>
+                  </div>
+                  <button type="button" id="resetDesign" class="button button-outline reset-button"><i data-lucide="rotate-ccw"></i> Reset customization</button>
+                </div>
+              </div>
+              <div class="tab-panel" data-panel="back">
+                <div class="form-section">
+                  <div class="form-section-title"><span class="form-section-icon mint"><i data-lucide="panel-bottom"></i></span><div><h3>Card back</h3><p>A useful home for the important details.</p></div></div>
+                  <div class="field-grid">
+                    <div class="field full"><label class="toggle-row"><span><strong>Include a back side</strong><small>Add a printable reverse side to your ID.</small></span><input id="backEnabled" type="checkbox" class="switch-input"><span class="switch"></span></label></div>
+                    <label class="field full"><span>Institution address</span><textarea id="backAddress" rows="2" placeholder="123 Campus Lane, Springfield" maxlength="150"></textarea></label>
+                    <label class="field full"><span>Important instructions</span><textarea id="instructions" rows="3" placeholder="This card is non-transferable. Please display it while on campus." maxlength="240"></textarea></label>
+                    <label class="field full"><span>Return information</span><input id="returnInfo" placeholder="If found, please return to the Student Services Office." maxlength="120"></label>
+                    <div class="field full"><span>Authorized signature</span><label class="mini-upload"><input id="authorizedSignature" type="file" accept="image/jpeg,image/png,image/webp"><i data-lucide="upload"></i> <span>Choose signature image</span></label></div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="preview-column">
+            <div class="preview-panel">
+              <div class="panel-topline preview-topline"><div><span class="step-badge">02</span><span class="panel-title">Live preview</span></div><span class="live-status"><span></span> LIVE</span></div>
+              <div class="preview-stage">
+                <div class="preview-caption"><span id="previewSideLabel">FRONT SIDE</span><span>CRISP AT ANY SIZE <i data-lucide="scan"></i></span></div>
+                <div class="flip-scene" id="flipScene">
+                  <div class="flip-inner" id="flipInner">
+                    <article id="idCard" class="id-card template-blue portrait" aria-label="Live student ID card preview">
+                      <div class="card-design-orb"></div>
+                      <div class="card-front-content">
+                        <div class="card-brand-row"><div class="card-logo-slot" id="cardLogo"><span class="logo-fallback">ID</span></div><div class="card-institution-wrap"><div class="card-institution" id="cardInstitution">YOUR INSTITUTION</div><div class="card-type">STUDENT IDENTITY CARD</div></div><div class="card-chip"><i data-lucide="shield-check"></i></div></div>
+                        <div class="card-main">
+                          <div class="student-photo-wrap" id="photoShapeWrap"><div class="student-photo" id="cardPhoto"><i data-lucide="user-round"></i></div><span class="photo-caption">STUDENT</span></div>
+                          <div class="student-details"><h3 id="cardName">Student Name</h3><p class="course-line" id="cardCourse">Course / Department</p><div class="student-id-pill"><span>ID</span><strong id="cardStudentId">ID-000000</strong></div>
+                            <div class="card-data-grid"><div><span>ROLL NO.</span><strong id="cardRoll">—</strong></div><div><span>DATE OF BIRTH</span><strong id="cardDob">—</strong></div><div><span>BLOOD GROUP</span><strong id="cardBlood">—</strong></div><div><span>SESSION</span><strong id="cardSession">—</strong></div></div>
+                          </div>
+                        </div>
+                        <div class="card-bottom"><div class="card-contact"><span id="cardEmail">student@school.edu</span><span id="cardMobile">Contact details</span></div><div class="card-validity">VALID UNTIL <strong id="cardValid">—</strong></div></div>
+                        <div class="card-extra"><span class="seal-slot" id="cardSeal"></span><span class="signature-slot" id="cardSignature"></span><div class="qr-slot" id="qrCode"><span class="qr-placeholder"><i data-lucide="qr-code"></i></span></div></div>
+                        <div class="card-footer-strip"></div>
+                      </div>
+                    </article>
+                    <article id="backCard" class="id-card back-card template-blue portrait" aria-label="Student ID card back preview">
+                      <div class="back-card-content">
+                        <div class="back-card-brand"><div class="card-logo-slot back-logo" id="backLogo"><span class="logo-fallback">ID</span></div><div><strong id="backInstitution">YOUR INSTITUTION</strong><small>STUDENT SERVICES</small></div></div>
+                        <div class="back-address" id="backAddressPreview">Institution address will appear here.</div>
+                        <div class="back-policy"><strong>CAMPUS CARD</strong><p id="backInstructionsPreview">This card is non-transferable. If found, please return it to the institution.</p></div>
+                        <div class="back-contact-row"><span><small>EMERGENCY CONTACT</small><strong id="backEmergency">—</strong></span><span><small>STUDENT ID</small><strong id="backStudentId">—</strong></span></div>
+                        <div class="back-authority"><span id="authorizedSignPreview"></span><div class="authority-line"></div><small>AUTHORIZED SIGNATURE</small></div>
+                        <div class="return-note" id="returnPreview">If found, please return to the institution.</div>
+                        <div class="back-bottom"><span>PROPERTY OF THE INSTITUTION</span><span id="backValid">VALID CARD</span></div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+                <div class="orientation-hint"><i data-lucide="move-horizontal"></i> <span id="orientationHint">Portrait · 54 × 86 mm</span></div>
+              </div>
+              <div class="preview-controls">
+                <button type="button" class="flip-button" id="flipButton" aria-label="Show card back"><i data-lucide="repeat-2"></i><span>Preview back</span></button>
+                <div class="view-toggle"><button type="button" class="active" data-view="front">Front</button><button type="button" data-view="back">Back</button></div>
+              </div>
+              <div class="preview-actions">
+                <button type="button" id="downloadPng" class="button button-primary download-button"><i data-lucide="download"></i> Download ID <span>PNG</span></button>
+                <div class="export-secondary"><button type="button" class="button button-outline export-button" data-format="jpg"><i data-lucide="image"></i> JPG</button><button type="button" class="button button-outline export-button" data-format="pdf"><i data-lucide="file-text"></i> PDF</button></div>
+                <button type="button" id="saveCard" class="button button-quiet save-button"><i data-lucide="bookmark-plus"></i> Save to my cards</button>
+                <p class="export-note"><i data-lucide="lock-keyhole"></i> Processed on your device · High-resolution export</p>
+              </div>
+            </div>
+            <div class="quick-note"><div class="quick-note-icon"><i data-lucide="lightbulb"></i></div><p><strong>A little tip</strong><br>Choose a clear, front-facing photo for the sharpest print.</p></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="saved-section section-pad" id="my-cards">
+      <div class="page-shell">
+        <div class="section-heading section-heading-inline"><div><div class="eyebrow">YOUR DESIGNS, RIGHT HERE</div><h2>My generated cards<span class="heading-period">.</span></h2><p>Saved in this browser, just for you.</p></div><span class="local-badge"><i data-lucide="hard-drive"></i> Stored locally</span></div>
+        <div class="saved-grid" id="savedCards"><div class="empty-state"><span class="empty-icon"><i data-lucide="id-card"></i></span><h3>Your collection starts here</h3><p>Save a design from the editor and it will be waiting for you here.</p><a href="#create" class="text-button">Create your first card <i data-lucide="arrow-right"></i></a></div></div>
+      </div>
+    </section>
+
+    <section class="bulk-section section-pad" id="bulk">
+      <div class="page-shell bulk-layout">
+        <div class="bulk-copy"><div class="eyebrow">A LITTLE HELP FOR THE BIG BATCHES</div><h2>One class.<br><span>One smooth workflow.</span></h2><p>Import student records from a CSV, check the details at a glance and preview each card before downloading. All right here in your browser.</p><a href="#" class="text-button" id="downloadSample"><i data-lucide="download"></i> Download sample CSV</a><div class="bulk-private"><i data-lucide="shield-check"></i> CSV files are processed on your device and are never uploaded.</div></div>
+        <div class="bulk-panel"><div class="bulk-panel-head"><div class="bulk-icon"><i data-lucide="files"></i></div><div><h3>Bulk card studio</h3><p>Bring your roster. Leave with a head start.</p></div><span class="beta-tag">BETA</span></div>
+          <label class="csv-dropzone" id="csvDropzone"><input type="file" id="csvFile" accept=".csv,text/csv" hidden><span class="csv-icon"><i data-lucide="file-up"></i></span><strong>Drop a CSV file here</strong><span>or <span class="text-button">browse files</span> · Up to 2 MB</span></label>
+          <div class="csv-format"><div><span>EXPECTED COLUMNS</span><button type="button" id="showCsvExample" class="text-button">View format <i data-lucide="chevron-down"></i></button></div><pre id="csvExample" class="hidden">studentName,studentId,institution,course,rollNumber,email
+Alex Morgan,NF-2025-084,Northfield College,Design,24,alex@northfield.edu</pre></div>
+          <div id="bulkResults" class="bulk-results hidden"></div>
+          <div class="bulk-footnote"><i data-lucide="info"></i> Bulk preview uses your selected template. Download each card individually for now.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section section-pad" id="features">
+      <div class="page-shell"><div class="section-heading"><div class="eyebrow">THE BIG PICTURE, AT A GLANCE</div><h2>Your little ID dashboard<span class="heading-period">.</span></h2><p>A snapshot of your design desk. Saved counts update as you work.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card stat-indigo"><div class="stat-icon"><i data-lucide="id-card"></i></div><span class="stat-trend"><i data-lucide="trending-up"></i> THIS SESSION</span><strong id="statGenerated">0</strong><h3>Cards created</h3><p>Exports from this session</p><div class="stat-decoration"></div></article>
+          <article class="stat-card stat-purple"><div class="stat-icon"><i data-lucide="bookmark-check"></i></div><span class="stat-trend"><i data-lucide="hard-drive"></i> LOCAL</span><strong id="statSaved">0</strong><h3>Saved cards</h3><p>Right here in this browser</p><div class="stat-decoration"></div></article>
+          <article class="stat-card stat-mint"><div class="stat-icon"><i data-lucide="layout-template"></i></div><span class="stat-trend"><i data-lucide="sparkles"></i> READY FOR YOU</span><strong>06</strong><h3>Lovely templates</h3><p>Pick a starting point</p><div class="stat-decoration"></div></article>
+          <article class="stat-card stat-peach"><div class="stat-icon"><i data-lucide="clock-3"></i></div><span class="stat-trend"><i data-lucide="activity"></i> RECENT</span><strong id="statRecent">—</strong><h3>Last activity</h3><p id="recentActivity">Your next creation is a click away</p><div class="stat-decoration"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section section-pad" id="about">
+      <div class="page-shell feature-layout"><div><div class="eyebrow">DESIGNED WITH CARE</div><h2>Made to feel easy.<br><span>Built to feel yours.</span></h2><p class="feature-lead">A thoughtfully simple place to create a card that belongs on campus—and belongs to you.</p></div><div class="feature-list"><article><span><i data-lucide="wand-sparkles"></i></span><div><h3>Instant, personal previews</h3><p>See your details come to life as you type. No waiting, no mystery.</p></div></article><article><span><i data-lucide="file-down"></i></span><div><h3>Ready when you are</h3><p>Export a crisp PNG, JPG or PDF straight to your device.</p></div></article><article><span><i data-lucide="heart-handshake"></i></span><div><h3>Your details stay yours</h3><p>No account, no uploads. Your student details never leave your browser.</p></div></article></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page-shell footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i data-lucide="contact-round"></i></span><span>ID<span class="brand-accent">Forge</span></span></a><p>Your Identity. Your Design.</p><span>Made for campus life, with care. <span id="footerYear"></span></span></div><div class="page-shell footer-disclaimer">IDForge is a design tool. Generated cards are mockups and are not verified by an institution or government agency.</div></footer>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="loading-overlay hidden" id="loadingOverlay" role="status" aria-live="polite"><div class="loader"></div><strong id="loadingText">Preparing your card…</strong><span>One moment, making it lovely.</span></div>
+</body>
+</html>
